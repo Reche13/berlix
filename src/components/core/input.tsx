@@ -4,13 +4,30 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
+// Define custom types for motion animations
+type AnimationVariant = {
+  y?: number | string;
+  color?: string;
+  transition?: {
+    type?: "spring" | "tween" | "keyframes";
+    stiffness?: number;
+    damping?: number;
+    staggerChildren?: number;
+  };
+};
+
+type CustomVariants = {
+  initial: AnimationVariant;
+  animate: AnimationVariant;
+};
+
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label: string;
   value: string;
   className?: string;
 }
 
-const containerVariants = {
+const containerVariants: CustomVariants = {
   initial: {},
   animate: {
     transition: {
@@ -19,16 +36,17 @@ const containerVariants = {
   },
 };
 
-const letterVariants = {
+const letterVariants: CustomVariants = {
   initial: {
     y: 0,
     color: "inherit",
   },
   animate: {
-    y: "-120%",
+    y: "-120%", // Using string is allowed in motion v12
     color: "var(--color-zinc-500)",
     transition: {
-      type: "spring",
+      // Fix the type issue by using correct type names
+      type: "spring" as const,
       stiffness: 300,
       damping: 20,
     },
